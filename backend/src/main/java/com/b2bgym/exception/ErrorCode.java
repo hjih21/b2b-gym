@@ -48,6 +48,7 @@ public enum ErrorCode {
 
     // 결제
     PAYMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "결제 정보를 찾을 수 없습니다."), // 2-2
+    IDEMPOTENCY_KEY_REUSED(HttpStatus.UNPROCESSABLE_ENTITY, "같은 멱등성 키로 다른 내용의 요청을 보냈습니다."), // 2-2 설계 3번
     PAYMENT_AMOUNT_MISMATCH(HttpStatus.BAD_REQUEST, "결제 금액이 주문 금액과 다릅니다."),
     REQUEST_IN_PROGRESS(HttpStatus.CONFLICT, "같은 요청을 처리하고 있습니다."),
     PAYMENT_ALREADY_DONE(HttpStatus.CONFLICT, "이미 승인된 결제입니다."),

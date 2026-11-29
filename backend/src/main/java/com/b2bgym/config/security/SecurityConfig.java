@@ -49,6 +49,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/members/me", "/api/v1/members/me/**").hasRole("MEMBER")
                         .requestMatchers("/api/v1/trainers/me", "/api/v1/trainers/me/**").hasRole("TRAINER")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        // 결제는 회원만 (2-2)
+                        .requestMatchers("/api/v1/payments", "/api/v1/payments/**").hasRole("MEMBER")
                         // 나머지는 로그인만 되어 있으면 통과 (공개 조회 API는 만들 때 permitAll에 추가)
                         .anyRequest().authenticated())
 
